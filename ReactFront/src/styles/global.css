@@ -1,0 +1,216 @@
+/* ============================================================
+   GASTOS RESIDENCIAIS – Estilos Globais Personalizados
+   Complementa o Bootstrap 5 com ajustes de tema e UX.
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   Variáveis de design (CSS Custom Properties)
+   Centraliza as cores principais para fácil manutenção.
+   ---------------------------------------------------------- */
+:root {
+  --color-income: #198754;         /* Verde para receitas */
+  --color-expense: #dc3545;        /* Vermelho para despesas */
+  --color-balance-pos: #0d6efd;    /* Azul para saldo positivo */
+  --color-balance-neg: #fd7e14;    /* Laranja para saldo negativo */
+  --navbar-bg-start: #0f172a;      /* Fundo do navbar – início do gradiente */
+  --navbar-bg-end: #1e3a5f;        /* Fundo do navbar – fim do gradiente */
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  --page-bg: #f8fafc;
+  --text-muted-strong: #495057;
+}
+
+/* ----------------------------------------------------------
+   Layout geral da página
+   ---------------------------------------------------------- */
+body {
+  background-color: var(--page-bg);
+  color: #212529;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ----------------------------------------------------------
+   Barra de navegação
+   Gradiente escuro com sombra sutil.
+   ---------------------------------------------------------- */
+.navbar {
+  background: linear-gradient(135deg, var(--navbar-bg-start) 0%, var(--navbar-bg-end) 100%) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.3px;
+}
+
+/* Link ativo recebe sublinhado branco semi-transparente */
+.navbar-nav .nav-link.active {
+  color: #ffffff !important;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.65);
+  padding-bottom: 2px;
+}
+
+.navbar-nav .nav-link {
+  transition: color 0.15s ease;
+}
+
+/* ----------------------------------------------------------
+   Cards de resumo (Dashboard)
+   ---------------------------------------------------------- */
+.card {
+  border-radius: 0.75rem;
+  box-shadow: var(--card-shadow);
+  border: none;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  background: rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem 0.75rem 0 0 !important;
+}
+
+.card-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ----------------------------------------------------------
+   Cabeçalho de página (título + botão de ação)
+   Usado em todas as listagens.
+   ---------------------------------------------------------- */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1.5rem;
+}
+
+/* ----------------------------------------------------------
+   Tabelas
+   ---------------------------------------------------------- */
+.table th {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted-strong);
+  background-color: #f1f5f9;
+  border-top: none;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+/* Linha de totais gerais na tabela do Dashboard */
+.table-total-row {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.table-total-row td {
+  font-weight: 700;
+  color: #1b1b1b !important;
+}
+
+/* ----------------------------------------------------------
+   Container de loading centralizado
+   ---------------------------------------------------------- */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 1rem;
+}
+
+/* ----------------------------------------------------------
+   Estado vazio (quando não há dados na listagem)
+   ---------------------------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: #94a3b8;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.empty-state p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ----------------------------------------------------------
+   Formulários
+   ---------------------------------------------------------- */
+.form-container {
+  max-width: 600px;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--text-muted-strong);
+  font-size: 0.9rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+}
+
+/* ----------------------------------------------------------
+   Badges de tipo/finalidade
+   ---------------------------------------------------------- */
+.badge {
+  font-size: 0.78rem;
+  padding: 0.38em 0.65em;
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------
+   Botões de ação nas tabelas
+   ---------------------------------------------------------- */
+.btn-sm {
+  font-size: 0.78rem;
+}
+
+/* ----------------------------------------------------------
+   Saldo colorido nas tabelas
+   ---------------------------------------------------------- */
+.balance-positive {
+  color: var(--color-income);
+  font-weight: 700;
+}
+
+.balance-negative {
+  color: var(--color-expense);
+  font-weight: 700;
+}
